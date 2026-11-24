@@ -1,3 +1,28 @@
+.prose .electronics-diagram > :is(img, svg) {
+  display: block;
+  margin-inline: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  padding: 1rem;
+  background: white;
+}
+
+.prose figure.electronics-diagram {
+  margin-inline: auto;
+  max-width: 40rem;
+}
+/* Medium Zoom places the enlarged copy outside the figure. */
+img.medium-zoom-image--opened[data-electronics-src] {
+  background: white;
+}
+.prose .electronics-diagram > figcaption {
+  margin-block-start: 0.5rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
 /* Font */
 @font-face {
   font-family: 'Satoshi';

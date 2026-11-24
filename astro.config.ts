@@ -10,6 +10,7 @@ import { remarkAlert } from 'remark-github-blockquote-alert'
 import remarkMath from 'remark-math'
 
 // Local integrations
+import electronicsDiagram from './src/plugins/electronics-diagram'
 // Local rehype & remark plugins
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
 // Shiki
@@ -40,9 +41,15 @@ export default defineConfig({
     }
   },
 
-  // MDX 5 needs GFM enabled explicitly to render footnotes.
+
   integrations: [
+    // Setup diagram global configuration here.
+    // Format field supports either 'image' as png or 'svg'.
+    // Embed field supports either 'image' or 'svg' or emitted fully, such as
+    // electronicsDiagram({ format: 'svg'}) would use image embed by default.
+    electronicsDiagram({ format: 'svg', embed: 'image' }),
     AstroPureIntegration(config),
+    // MDX 5 needs GFM enabled explicitly to render footnotes.
     mdx({ gfm: true, optimize: true, remarkRehype: { footnoteLabelProperties: {} } })
   ],
   // root: './my-project-directory',

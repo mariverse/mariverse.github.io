@@ -5,4 +5,5 @@ overrides:
   'astro@6.4.8>sharp': '$sharp'
 allowBuilds:
   esbuild: true
+  puppeteer: false # Provision Chromium only where Mermaid diagrams are rendered.
   sharp: true
